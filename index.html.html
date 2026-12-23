@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayman Mohamed Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark, quiet shell. Each page is its own view; numbers do the talking. One gold accent on deep ink blue. */
+:root{--bg:#080d18;--bg2:#0c1324;--surface:#111a2e;--surface2:#17223d;--line:#243457;--ink:#eaf0fb;--mute:#93a1bf;--gold:#f2b84b;--teal:#3cc9b2;--on-gold:#181004;--fd:'Anybody','Arial Narrow',Arial,sans-serif;--fb:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--e:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fd);margin:0;text-wrap:balance;line-height:1}
+a{color:inherit}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><style>.view{display:block!important}</style></noscript>
+
+<style>
+.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.22;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 50% 20%,#000 0,transparent 70%)}
+.fx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28}
+.fx i:nth-child(1){width:520px;height:520px;background:var(--gold);right:-160px;top:-180px;animation:orb 18s ease-in-out infinite alternate}
+.fx i:nth-child(2){width:460px;height:460px;background:#2a57c9;left:-180px;top:38%;animation:orb 22s ease-in-out infinite alternate-reverse}
+@keyframes orb{to{transform:translate(70px,60px) scale(1.15)}}
+</style>
+<div class="fx" aria-hidden="true"><i></i><i></i></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.logo{font:800 20px var(--fd);font-stretch:125%;text-decoration:none;letter-spacing:.01em}
+.logo b{color:var(--gold)}
+.links{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.links a{position:relative;display:block;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);transition:color .25s}
+.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e)}
+.links a:hover{color:var(--ink)}.links a.on{color:var(--ink)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:700 15px var(--fb);text-decoration:none;border:1.5px solid var(--gold);background:var(--gold);color:var(--on-gold);cursor:pointer;transition:transform .25s var(--e),box-shadow .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media (max-width:820px){.links{order:3;width:100%;overflow-x:auto;padding-bottom:8px;margin-top:-6px}.links a{white-space:nowrap}}
+@media (max-width:560px){.nav .btn{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#home">Ayman<b>.</b>Mohamed</a>
+    <ul class="links" id="navLinks">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#work" data-nav="work">Work</a></li>
+      <li><a href="#process" data-nav="process">Process</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact">Let's talk</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<style>
+.view{display:none;min-height:70vh}.view.on{display:block}
+[data-s]{animation:rise .9s var(--e) both;animation-delay:calc(var(--s,0)*80ms)}
+@keyframes rise{from{opacity:.1;transform:translateY(28px)}}
+.js .rv{opacity:.3;transform:translateY(30px);transition:opacity .9s ease,transform .9s var(--e)}
+.js .rv.in{opacity:1;transform:none}
+.pad{padding-top:72px;padding-bottom:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 20px}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.ph h1,.ph h2{font-size:clamp(38px,6vw,72px);font-weight:850;font-stretch:124%;letter-spacing:-.005em}
+.ph p{color:var(--mute);max-width:60ch;margin:18px 0 0;font-size:19px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.spot{position:relative;overflow:hidden;transition:transform .35s var(--e),border-color .35s}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 14%,transparent),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.spot:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.spot:hover::before{opacity:1}
+</style>
+<main>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:850;font-stretch:128%;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;animation:up .95s var(--e) both;animation-delay:calc(var(--n)*90ms + 80ms)}
+.hero h1 .hl{color:var(--gold)}
+@keyframes up{from{opacity:.1;transform:translateY(46%) rotate(2deg)}}
+.lede{max-width:52ch;color:var(--mute);font-size:19px;margin:26px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.panel{padding:22px}
+.panel .cap{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.panel .cap b{color:var(--ink)}
+.pbody{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .arc{stroke:var(--gold);stroke-dasharray:339.29;stroke-dashoffset:102.2}
+.chart.in .ring .arc{animation:ringin 1.8s var(--e) both}
+@keyframes ringin{from{stroke-dashoffset:339.29}}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font:850 40px/1 var(--fd);font-stretch:125%;color:var(--gold);font-variant-numeric:tabular-nums}
+.ring .c span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.row{display:grid;grid-template-columns:78px 1fr 40px;gap:10px;align-items:center;padding:9px 0;font-variant-numeric:tabular-nums}
+.row .n{font-weight:600;font-size:14px}
+.row .r{font:700 15px var(--fb);text-align:right}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:var(--gold);border-radius:inherit;transform-origin:left}
+.track.teal i{background:var(--teal)}
+.chart.in .track i{animation:grow 1.3s var(--e) both;animation-delay:calc(var(--i,0)*140ms + 150ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.scale{font-size:12px;color:var(--mute);margin:12px 0 0}
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.ticker .rail{display:flex;width:max-content;animation:slide 40s linear infinite}
+.ticker:hover .rail{animation-play-state:paused}
+.ticker .set{display:flex}
+.ticker .it{display:flex;align-items:baseline;gap:10px;padding:18px 34px;border-right:1px solid var(--line);white-space:nowrap}
+.ticker .it b{font:800 26px var(--fd);font-stretch:120%;color:var(--gold)}
+.ticker .it span{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.kpi{padding:24px}
+.kpi b{display:block;font:850 clamp(34px,4.2vw,54px)/1 var(--fd);font-stretch:125%;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kpi small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sh h2{font-size:clamp(30px,4.4vw,52px);font-weight:850;font-stretch:122%}
+.tlink{font-weight:700;text-decoration:none;color:var(--gold);display:inline-flex;gap:8px;align-items:center}
+.tlink span{transition:transform .3s var(--e)}.tlink:hover span{transform:translateX(5px)}
+.wcards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.wc{display:block;text-decoration:none;padding:26px;min-height:208px}
+.wc .no{font:850 14px var(--fd);font-stretch:130%;color:var(--teal);letter-spacing:.1em}
+.wc h3{font-size:26px;font-weight:800;font-stretch:116%;margin-top:10px}
+.wc p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:44ch}
+.wc .big{display:flex;align-items:baseline;gap:10px;margin-top:20px}
+.wc .big b{font:850 40px/1 var(--fd);font-stretch:125%;color:var(--gold);font-variant-numeric:tabular-nums}
+.wc .big span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wc .go{position:absolute;right:22px;top:22px;font-size:22px;color:var(--mute);transition:transform .35s var(--e),color .3s}
+.wc:hover .go{transform:translate(4px,-4px);color:var(--gold)}
+.band{margin:72px 0 24px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,var(--surface2),var(--surface))}
+.band h2{font-size:clamp(28px,4vw,46px);font-weight:850;font-stretch:122%;max-width:18ch}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding-top:40px}.pad{padding-top:44px}.kpis{grid-template-columns:repeat(2,1fr)}.wcards{grid-template-columns:1fr}}
+@media (max-width:440px){.pbody{grid-template-columns:1fr;justify-items:center}.pbody .rows{width:100%}}
+</style>
+<section class="view on" id="v-home">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow" data-s><i></i>Media buyer &middot; Meta Ads &middot; Egypt &amp; Saudi Arabia</p>
+      <h1><span class="w" style="--n:0">I</span> <span class="w" style="--n:1">turn</span> <span class="w" style="--n:2">ad</span> <span class="w" style="--n:3">spend</span> <span class="w hl" style="--n:4">into</span> <span class="w hl" style="--n:5">sales.</span></h1>
+      <p class="lede" data-s>I plan, launch and optimize Meta Ads campaigns that turn campaign data into clearer decisions, more efficient spend and measurable growth. 1.5+ years at Mikki Media.</p>
+      <div class="ctas" data-s>
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn ghost" href="#contact">Start a campaign</a>
+      </div>
+    </div>
+    <div class="card panel chart" data-s aria-label="Fashion e-commerce, ROAS by campaign">
+      <div class="cap"><span><b>Fashion e-commerce</b> &middot; 3 sales campaigns</span><span>Ads Manager</span></div>
+      <div class="pbody">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"></circle><circle class="arc" cx="60" cy="60" r="54"></circle></svg>
+          <div class="c"><b data-count="4.89" data-dec="2">4.89</b><span>Overall ROAS</span></div>
+        </div>
+        <div class="rows">
+          <div class="row" style="--i:0"><span class="n">Earlier</span><div class="track"><i style="--w:82.9%"></i></div><span class="r">5.80</span></div>
+          <div class="row" style="--i:1"><span class="n">October</span><div class="track"><i style="--w:59.6%"></i></div><span class="r">4.17</span></div>
+          <div class="row" style="--i:2"><span class="n">November</span><div class="track"><i style="--w:63.7%"></i></div><span class="r">4.46</span></div>
+        </div>
+      </div>
+      <p class="scale">64,793.71 EGP spent, 316,829 EGP in purchase value. Bars and ring drawn on a 0 to 7 ROAS scale.</p>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Totals across the case studies">
+    <div class="rail">
+      <div class="set">
+        <div class="it"><b>1.07M+</b><span>Impressions</span></div><div class="it"><b>4,760</b><span>Conversations</span></div><div class="it"><b>450+</b><span>Purchases</span></div><div class="it"><b>5.80</b><span>Best ROAS</span></div><div class="it"><b>4.89</b><span>Fashion ROAS</span></div><div class="it"><b>2</b><span>Markets, Egypt &amp; Saudi</span></div>
+      </div>
+      <div class="set" aria-hidden="true">
+        <div class="it"><b>1.07M+</b><span>Impressions</span></div><div class="it"><b>4,760</b><span>Conversations</span></div><div class="it"><b>450+</b><span>Purchases</span></div><div class="it"><b>5.80</b><span>Best ROAS</span></div><div class="it"><b>4.89</b><span>Fashion ROAS</span></div><div class="it"><b>2</b><span>Markets, Egypt &amp; Saudi</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="card kpi spot rv"><b data-count="1.07" data-dec="2" data-suffix="M+">1.07M+</b><span>Impressions</span><small>Across all case studies</small></div>
+      <div class="card kpi spot rv"><b data-count="4760" data-dec="0">4,760</b><span>Conversations</span><small>Three messaging case studies</small></div>
+      <div class="card kpi spot rv"><b data-count="450" data-dec="0" data-suffix="+">450+</b><span>Purchases</span><small>Fashion and gym wear</small></div>
+      <div class="card kpi spot rv"><b data-count="5.80" data-dec="2">5.80</b><span>Best ROAS</span><small>Fashion, earlier campaign</small></div>
+    </div>
+    <div class="pad">
+      <div class="sh rv"><h2>Selected work</h2><a class="tlink" href="#work">All case studies <span>&rarr;</span></a></div>
+      <div class="wcards">
+        <a class="card wc spot rv" href="#fashion"><span class="go">&nearr;</span><span class="no">01</span><h3>Fashion e-commerce</h3><p>Three sales campaigns, 434 purchases from 64,793.71 EGP of spend.</p><div class="big"><b>4.89</b><span>Overall ROAS</span></div></a>
+        <a class="card wc spot rv" href="#gymwear"><span class="go">&nearr;</span><span class="no">02</span><h3>Gym wear e-commerce</h3><p>Two sales tests, the stronger one at 88.76 EGP per purchase.</p><div class="big"><b>4.71</b><span>ROAS, Test 2</span></div></a>
+        <a class="card wc spot rv" href="#messaging"><span class="go">&nearr;</span><span class="no">03</span><h3>Messaging conversations</h3><p>Three campaigns from 8.11 to 12.05 EGP per conversation.</p><div class="big"><b>3,654</b><span>Conversations</span></div></a>
+        <a class="card wc spot rv" href="#gcc"><span class="go">&nearr;</span><span class="no">04</span><h3>GCC tourism</h3><p>Messaging and followers campaigns for tourism brands in the Gulf.</p><div class="big"><b>616</b><span>Conversations</span></div></a>
+      </div>
+    </div>
+    <div class="card band rv">
+      <h2>Have a product or service? Let's plan the campaign.</h2>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<style>
+.wbig{display:grid;gap:16px;margin-top:40px}
+.wrow{display:grid;grid-template-columns:70px 1.3fr 1fr auto;gap:24px;align-items:center;padding:26px;text-decoration:none}
+.wrow .no{font:850 32px var(--fd);font-stretch:130%;color:var(--teal)}
+.wrow h3{font-size:26px;font-weight:800;font-stretch:116%}
+.wrow p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.wrow .m{display:flex;gap:26px;flex-wrap:wrap}
+.wrow .m div b{display:block;font:850 28px/1 var(--fd);font-stretch:122%;color:var(--gold);font-variant-numeric:tabular-nums}
+.wrow .m div span{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wrow .arrow{font-size:24px;color:var(--mute);transition:transform .35s var(--e),color .3s}
+.wrow:hover .arrow{transform:translateX(6px);color:var(--gold)}
+.note2{margin-top:24px;color:var(--mute);font-size:14px}
+@media (max-width:900px){.wrow{grid-template-columns:1fr;gap:14px}.wrow .arrow{display:none}}
+</style>
+<section class="view" id="v-work">
+  <div class="wrap pad">
+    <div class="ph" data-s><p class="eyebrow"><i></i>Case studies</p><h1>Work and results.</h1><p>Four case studies with the numbers Meta reports. Client names stay private. Open one to see every campaign, the spend and what moved.</p></div>
+    <div class="wbig">
+      <a class="card wrow spot rv" href="#fashion"><span class="no">01</span><div><h3>Fashion e-commerce</h3><p>3 sales campaigns, 7-day click or 1-day view attribution.</p></div><div class="m"><div><b>4.89</b><span>ROAS</span></div><div><b>434</b><span>Purchases</span></div></div><span class="arrow">&rarr;</span></a>
+      <a class="card wrow spot rv" href="#gymwear"><span class="no">02</span><div><h3>Gym wear e-commerce</h3><p>2 sales test campaigns, November 2026.</p></div><div class="m"><div><b>4.71</b><span>ROAS, Test 2</span></div><div><b>16</b><span>Purchases</span></div></div><span class="arrow">&rarr;</span></a>
+      <a class="card wrow spot rv" href="#messaging"><span class="no">03</span><div><h3>Messaging conversations</h3><p>3 campaigns, plus one standalone messaging campaign.</p></div><div class="m"><div><b>3,654</b><span>Conversations</span></div><div><b>8.11</b><span>Best cost, EGP</span></div></div><span class="arrow">&rarr;</span></a>
+      <a class="card wrow spot rv" href="#gcc"><span class="no">04</span><div><h3>GCC tourism</h3><p>2 messaging campaigns and 1 followers and likes campaign.</p></div><div class="m"><div><b>616</b><span>Conversations</span></div><div><b>549</b><span>Followers</span></div></div><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY SHARED STYLE ============ -->
+<style>
+.crumb{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:22px}
+.crumb a{text-decoration:none;color:var(--teal);font-weight:600}.crumb a:hover{text-decoration:underline}
+.case-h{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.case-h .no{font:850 clamp(48px,7vw,88px)/1 var(--fd);font-stretch:130%;color:var(--gold)}
+.case-h h1{font-size:clamp(32px,4.6vw,56px);font-weight:850;font-stretch:120%}
+.ctx{color:var(--mute);margin:14px 0 0;font-size:18px;max-width:64ch}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.st{padding:18px 20px}
+.st span{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.st b{display:block;margin-top:6px;font:800 clamp(24px,3vw,34px)/1.05 var(--fd);font-stretch:120%;font-variant-numeric:tabular-nums}
+.st.hot b{color:var(--gold)}
+.cbox{padding:22px}
+.cbox h4{margin:0 0 14px;font:700 13px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bar{display:grid;grid-template-columns:128px 1fr 76px;gap:12px;align-items:center;padding:8px 0;font-variant-numeric:tabular-nums}
+.bar .l{font-size:15px;font-weight:600}.bar .v{text-align:right;font-weight:700;font-size:15px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--gold)}
+.legend i.l{background:var(--teal)}
+.note{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.tw{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-variant-numeric:tabular-nums;font-size:15px}
+th{background:var(--surface2);color:var(--gold);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:14px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:13px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tr.t td{font-weight:800;background:color-mix(in srgb,var(--gold) 9%,transparent)}
+tbody tr{transition:background .25s}tbody tr:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.ins{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ins li{position:relative;padding-left:26px;max-width:80ch}
+.ins li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.ins b{color:var(--gold)}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:64px 0 24px;padding-top:26px;border-top:1px solid var(--line)}
+.next a{display:flex;flex-direction:column;gap:6px;text-decoration:none;max-width:48%}
+.next small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.next b{font:800 24px var(--fd);font-stretch:118%;transition:color .3s}
+.next a:hover b{color:var(--gold)}
+.next .r{text-align:right;margin-left:auto}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 68px}.next a{max-width:100%}}
+</style>
+
+<!-- ============ FASHION ============ -->
+<section class="view" id="v-fashion">
+  <div class="wrap pad">
+    <div class="crumb" data-s><a href="#work">Work</a><span>/</span><span>Fashion e-commerce</span></div>
+    <div class="case-h" data-s><span class="no">01</span><h1>Fashion e-commerce</h1></div>
+    <p class="ctx" data-s>Meta Ads sales campaigns, website purchases, 7-day click or 1-day view attribution. Three campaigns.</p>
+    <div class="cgrid">
+      <div class="stats rv">
+        <div class="card st"><span>Spend (EGP)</span><b>64,793.71</b></div>
+        <div class="card st"><span>Purchases</span><b data-count="434" data-dec="0">434</b></div>
+        <div class="card st"><span>Purchase value (EGP)</span><b>316,829</b></div>
+        <div class="card st hot"><span>Overall ROAS</span><b data-count="4.89" data-dec="2">4.89</b></div>
+        <div class="card st"><span>Impressions</span><b>414,139</b></div>
+        <div class="card st"><span>Cost per purchase</span><b>149.30 EGP</b></div>
+      </div>
+      <div class="card cbox chart rv">
+        <h4>Spend against purchase value (EGP)</h4>
+        <div class="legend"><span><i class="l"></i>Spend</span><span><i></i>Purchase value</span></div>
+        <div class="bar" style="--i:0"><span class="l">Earlier</span><div class="track teal"><i style="--w:17.2%"></i></div><span class="v">24,410</span></div>
+        <div class="bar" style="--i:1"><span class="l"></span><div class="track"><i style="--w:100%"></i></div><span class="v">141,529</span></div>
+        <div class="bar" style="--i:2"><span class="l">October</span><div class="track teal"><i style="--w:11.4%"></i></div><span class="v">16,133</span></div>
+        <div class="bar" style="--i:3"><span class="l"></span><div class="track"><i style="--w:47.5%"></i></div><span class="v">67,240</span></div>
+        <div class="bar" style="--i:4"><span class="l">November</span><div class="track teal"><i style="--w:17.1%"></i></div><span class="v">24,251</span></div>
+        <div class="bar" style="--i:5"><span class="l"></span><div class="track"><i style="--w:76.4%"></i></div><span class="v">108,060</span></div>
+        <p class="note">All bars share one scale, topping out at 141,529 EGP.</p>
+      </div>
+    </div>
+    <div class="tw rv"><table>
+      <thead><tr><th>Campaign</th><th>Spend (EGP)</th><th>Impressions</th><th>Frequency</th><th>Purchases</th><th>Purchase value (EGP)</th><th>ROAS</th><th>Cost / purchase (EGP)</th></tr></thead>
+      <tbody>
+        <tr><td>Earlier campaign</td><td>24,409.93</td><td>203,164</td><td>3.57</td><td>226</td><td>141,529.00</td><td>5.80</td><td>108.01</td></tr>
+        <tr><td>October</td><td>16,133.25</td><td>75,594</td><td>2.98</td><td>82</td><td>67,240.00</td><td>4.17</td><td>196.75</td></tr>
+        <tr><td>November</td><td>24,250.53</td><td>135,381</td><td>2.85</td><td>126</td><td>108,060.00</td><td>4.46</td><td>192.47</td></tr>
+        <tr class="t"><td>Total</td><td>64,793.71</td><td>414,139</td><td>&ndash;</td><td>434</td><td>316,829.00</td><td>4.89</td><td>149.30</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="ins rv">
+      <li><b>434 purchases</b> worth 316,829 EGP from 64,793.71 EGP of spend.</li>
+      <li>The earlier campaign had the strongest ROAS at <b>5.80</b> and the lowest cost per purchase at 108.01 EGP.</li>
+      <li>ROAS rose from <b>4.17</b> in October to <b>4.46</b> in November while spend grew from 16,133.25 to 24,250.53 EGP.</li>
+    </ul>
+    <div class="next"><a href="#work"><small>Back</small><b>All work</b></a><a class="r" href="#gymwear"><small>Next case study</small><b>Gym wear e-commerce &rarr;</b></a></div>
+  </div>
+</section>
+
+<!-- ============ GYM WEAR ============ -->
+<section class="view" id="v-gymwear">
+  <div class="wrap pad">
+    <div class="crumb" data-s><a href="#work">Work</a><span>/</span><span>Gym wear e-commerce</span></div>
+    <div class="case-h" data-s><span class="no">02</span><h1>Gym wear e-commerce</h1></div>
+    <p class="ctx" data-s>Two sales test campaigns on Meta Ads, reporting period 1 to 26 November 2026.</p>
+    <div class="cgrid">
+      <div class="stats rv">
+        <div class="card st"><span>Total spend (EGP)</span><b>1,827.34</b></div>
+        <div class="card st"><span>Purchase value (EGP)</span><b>7,581</b></div>
+        <div class="card st hot"><span>ROAS, Test 2</span><b data-count="4.71" data-dec="2">4.71</b></div>
+        <div class="card st"><span>Cost / purchase, Test 2</span><b>88.76 EGP</b></div>
+      </div>
+      <div class="card cbox chart rv">
+        <h4>Purchase ROAS</h4>
+        <div class="bar" style="--i:0"><span class="l">CBO | TEST 2</span><div class="track"><i style="--w:78.5%"></i></div><span class="v">4.71</span></div>
+        <div class="bar" style="--i:1"><span class="l">Both tests</span><div class="track teal"><i style="--w:69.2%"></i></div><span class="v">4.15*</span></div>
+        <div class="bar" style="--i:2"><span class="l">CBO | TEST</span><div class="track teal"><i style="--w:25%"></i></div><span class="v">1.50*</span></div>
+        <p class="note">Scale 0 to 6. *Calculated as purchase value divided by spend. Test 2 figures as reported in Ads Manager.</p>
+      </div>
+    </div>
+    <div class="tw rv"><table>
+      <thead><tr><th>Campaign</th><th>Reported result</th><th>Spend (EGP)</th><th>CTR (all)</th><th>Purchase value (EGP)</th><th>ROAS</th><th>Cost / purchase (EGP)</th></tr></thead>
+      <tbody>
+        <tr><td>CBO | TEST</td><td>210 content views</td><td>318.42</td><td>1.89%</td><td>478.00</td><td>1.50*</td><td>318.42</td></tr>
+        <tr><td>CBO | TEST 2</td><td>16 website purchases</td><td>1,508.92</td><td>3.34%</td><td>7,103.00</td><td>4.71</td><td>88.76</td></tr>
+        <tr class="t"><td>Total</td><td>&ndash;</td><td>1,827.34</td><td>2.78%</td><td>7,581.00</td><td>4.15*</td><td>101.52</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="ins rv">
+      <li><b>Test 2</b> produced 16 website purchases worth 7,103 EGP from 1,508.92 EGP, a ROAS of <b>4.71</b>.</li>
+      <li>Click-through rate was <b>3.34%</b> on Test 2 against 1.89% on the first test.</li>
+    </ul>
+    <div class="next"><a href="#fashion"><small>Previous</small><b>&larr; Fashion e-commerce</b></a><a class="r" href="#messaging"><small>Next case study</small><b>Messaging conversations &rarr;</b></a></div>
+  </div>
+</section>
+
+<!-- ============ MESSAGING ============ -->
+<section class="view" id="v-messaging">
+  <div class="wrap pad">
+    <div class="crumb" data-s><a href="#work">Work</a><span>/</span><span>Messaging conversations</span></div>
+    <div class="case-h" data-s><span class="no">03</span><h1>Messaging conversations</h1></div>
+    <p class="ctx" data-s>Three messaging campaigns, then one more standalone campaign. Objective: start conversations with potential customers.</p>
+    <div class="cgrid">
+      <div class="stats rv">
+        <div class="card st hot"><span>Conversations</span><b data-count="3654" data-dec="0">3,654</b></div>
+        <div class="card st"><span>People reached</span><b>280,819</b></div>
+        <div class="card st"><span>Impressions</span><b>512,389</b></div>
+        <div class="card st"><span>Spend (EGP)</span><b>35,413.83</b></div>
+      </div>
+      <div class="card cbox chart rv">
+        <h4>Cost per conversation (EGP), lower is better</h4>
+        <div class="bar" style="--i:0"><span class="l">GOZYA</span><div class="track"><i style="--w:86.1%"></i></div><span class="v">12.05</span></div>
+        <div class="bar" style="--i:1"><span class="l">GOZYA-SALES</span><div class="track teal"><i style="--w:57.9%"></i></div><span class="v">8.11</span></div>
+        <div class="bar" style="--i:2"><span class="l">GOZYA-SALES-SEP</span><div class="track"><i style="--w:65.7%"></i></div><span class="v">9.20</span></div>
+        <p class="note">Scale 0 to 14 EGP. Overall frequency across the three campaigns: 1.82.</p>
+      </div>
+    </div>
+    <div class="tw rv"><table>
+      <thead><tr><th>Campaign</th><th>Spend (EGP)</th><th>Reach</th><th>Impressions</th><th>Conversations</th><th>Cost / conversation (EGP)</th></tr></thead>
+      <tbody>
+        <tr><td>GOZYA</td><td>14,995.78</td><td>130,230</td><td>181,216</td><td>1,244</td><td>12.05</td></tr>
+        <tr><td>GOZYA-SALES</td><td>12,994.72</td><td>117,967</td><td>192,045</td><td>1,603</td><td>8.11</td></tr>
+        <tr><td>GOZYA-SALES-SEP</td><td>7,423.33</td><td>95,379</td><td>139,128</td><td>807</td><td>9.20</td></tr>
+        <tr class="t"><td>Total</td><td>35,413.83</td><td>280,819</td><td>512,389</td><td>3,654</td><td>9.69</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="ins rv">
+      <li><b>GOZYA-SALES</b> had the lowest cost per conversation at 8.11 EGP and delivered 1,603 conversations.</li>
+      <li>Cost per conversation ranged from <b>8.11</b> to <b>12.05 EGP</b> across the three campaigns.</li>
+      <li>A separate messaging campaign reached <b>17,000</b> people with 35,000 impressions and produced <b>490</b> conversations at a reported 17.12 EGP each, with a frequency of about 2.</li>
+    </ul>
+    <div class="next"><a href="#gymwear"><small>Previous</small><b>&larr; Gym wear e-commerce</b></a><a class="r" href="#gcc"><small>Next case study</small><b>GCC tourism &rarr;</b></a></div>
+  </div>
+</section>
+
+<!-- ============ GCC ============ -->
+<section class="view" id="v-gcc">
+  <div class="wrap pad">
+    <div class="crumb" data-s><a href="#work">Work</a><span>/</span><span>GCC tourism</span></div>
+    <div class="case-h" data-s><span class="no">04</span><h1>GCC tourism</h1></div>
+    <p class="ctx" data-s>Gulf market. Two messaging campaigns and one followers and likes campaign for tourism brands.</p>
+    <div class="cgrid">
+      <div class="stats rv">
+        <div class="card st hot"><span>Conversations</span><b data-count="616" data-dec="0">616</b></div>
+        <div class="card st hot"><span>Followers / likes</span><b data-count="549" data-dec="0">549</b></div>
+        <div class="card st"><span>Reach</span><b>64,717</b></div>
+        <div class="card st"><span>Spend (EGP)</span><b>4,358.88</b></div>
+      </div>
+      <div class="card cbox chart rv">
+        <h4>Cost per result (EGP)</h4>
+        <div class="bar" style="--i:0"><span class="l">Messaging 01</span><div class="track"><i style="--w:68.8%"></i></div><span class="v">5.50</span></div>
+        <div class="bar" style="--i:1"><span class="l">Messaging 02</span><div class="track"><i style="--w:83.1%"></i></div><span class="v">6.65</span></div>
+        <div class="bar" style="--i:2"><span class="l">Followers / likes</span><div class="track teal"><i style="--w:13.6%"></i></div><span class="v">1.09</span></div>
+        <p class="note">Scale 0 to 8 EGP. A conversation and a follower are different results, so compare within each type.</p>
+      </div>
+    </div>
+    <div class="tw rv"><table>
+      <thead><tr><th>Campaign</th><th>Results</th><th>Cost / result (EGP)</th><th>Spend (EGP)</th><th>Reach</th><th>Impressions</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>Messaging 01</td><td>292 conversations</td><td>5.50</td><td>1,605.08</td><td>18,486</td><td>36,123</td><td>1.95</td></tr>
+        <tr><td>Messaging 02</td><td>324 conversations</td><td>6.65</td><td>2,156.05</td><td>47,074</td><td>72,898</td><td>1.55</td></tr>
+        <tr><td>Audience growth</td><td>549 followers / likes</td><td>1.09</td><td>597.75</td><td>2,562</td><td>3,920</td><td>&ndash;</td></tr>
+        <tr class="t"><td>Total</td><td>616 + 549</td><td>&ndash;</td><td>4,358.88</td><td>64,717</td><td>112,941</td><td>1.75</td></tr>
+      </tbody>
+    </table></div>
+    <div class="next"><a href="#messaging"><small>Previous</small><b>&larr; Messaging conversations</b></a><a class="r" href="#contact"><small>Have a project?</small><b>Let's talk &rarr;</b></a></div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:var(--line);border-radius:3px}
+.steps::after{content:"";position:absolute;left:0;top:19px;height:3px;width:100%;background:var(--gold);border-radius:3px;transform-origin:left}
+.steps.in::after{animation:grow 2.2s var(--e) both}
+.step{position:relative;padding-top:52px}
+.step i{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);display:grid;place-items:center;font:800 15px var(--fd);font-style:normal;z-index:1}
+.step h3{font-size:19px;font-weight:800;font-stretch:115%}
+.step p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.sk{padding:22px}
+.sk h3{font-size:20px;font-weight:800;font-stretch:115%;color:var(--teal)}
+.sk p{margin:10px 0 0;color:var(--mute);font-size:15px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr);row-gap:30px}.steps::before,.steps::after{display:none}.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.skills{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-process">
+  <div class="wrap pad">
+    <div class="ph" data-s><p class="eyebrow"><i></i>Process</p><h1>How a campaign runs.</h1><p>Six steps from the first call to scaling, with a data check at every one.</p></div>
+    <div class="steps chart">
+      <div class="step rv"><i>1</i><h3>Research</h3><p>Clarify goals, KPIs, audience and market context.</p></div>
+      <div class="step rv"><i>2</i><h3>Strategy</h3><p>Define structure, placements, budget and schedule.</p></div>
+      <div class="step rv"><i>3</i><h3>Creative &amp; setup</h3><p>Prepare concepts, copy, tracking and campaign builds.</p></div>
+      <div class="step rv"><i>4</i><h3>Launch</h3><p>Run quality checks and watch early delivery.</p></div>
+      <div class="step rv"><i>5</i><h3>Optimize</h3><p>Review key metrics and refine where the data supports it.</p></div>
+      <div class="step rv"><i>6</i><h3>Scale</h3><p>Raise investment only where performance backs it.</p></div>
+    </div>
+    <div class="skills">
+      <div class="card sk spot rv"><h3>Campaign setup</h3><p>Campaigns, ad sets and ads structured for clear targeting, messaging and tracking.</p></div>
+      <div class="card sk spot rv"><h3>Audience targeting</h3><p>Relevant audiences built and refined from the campaign objective and available data.</p></div>
+      <div class="card sk spot rv"><h3>Creative testing</h3><p>Concepts, hooks, formats and messages compared to find the stronger variations.</p></div>
+      <div class="card sk spot rv"><h3>Performance analysis</h3><p>Campaign metrics turned into clear optimization decisions.</p></div>
+      <div class="card sk spot rv"><h3>Budget &amp; bidding</h3><p>Spend tracked and allocation adjusted from performance data.</p></div>
+      <div class="card sk spot rv"><h3>Reporting &amp; insights</h3><p>KPIs, findings and recommendations communicated clearly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;margin-top:40px;align-items:start}
+.about p{margin:0 0 16px;max-width:60ch}
+.about p b{color:var(--gold)}
+.info{padding:24px}
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.info dd{margin:2px 0 0;font-weight:600}
+.dir{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.dir div{padding:22px}
+.dir b{display:block;font:850 14px var(--fd);font-stretch:130%;color:var(--teal);letter-spacing:.1em}
+.dir h3{font-size:19px;font-weight:800;font-stretch:115%;margin-top:10px}
+.dir p{margin:8px 0 0;color:var(--mute);font-size:15px}
+@media (max-width:900px){.about{grid-template-columns:1fr}.dir{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dir{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-about">
+  <div class="wrap pad">
+    <div class="ph" data-s><p class="eyebrow"><i></i>About</p><h1>About me.</h1></div>
+    <div class="about">
+      <div class="rv">
+        <p>I'm <b>Ayman Mohamed</b>, a media buyer based in Cairo. For the past 1.5+ years at Mikki Media I have planned, launched and optimized Meta Ads campaigns across Facebook, Instagram, Messenger and Audience Network.</p>
+        <p>My clients sit in e-commerce, tourism and services, in Egypt and Saudi Arabia. I have run campaigns for reach, messaging conversations, engagement and sales, and I work directly with clients on outreach, proposals and campaign management.</p>
+        <p>My approach combines planning, creative testing and performance analysis, so every decision about spend can be explained with data.</p>
+      </div>
+      <div class="card info rv">
+        <dl>
+          <div><dt>Role</dt><dd>Media Buyer, Mikki Media</dd></div>
+          <div><dt>Platform</dt><dd>Meta Ads</dd></div>
+          <div><dt>Objectives</dt><dd>Sales, messaging, reach, engagement</dd></div>
+          <div><dt>Markets</dt><dd>Egypt and Saudi Arabia</dd></div>
+          <div><dt>Tools</dt><dd>Ads Manager, Excel, Word, Canva, AI tools</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="card spot rv"><b>01</b><h3>Smarter targeting</h3><p>Reach the right audiences with precise targeting and relevant messaging.</p></div>
+      <div class="card spot rv"><b>02</b><h3>Efficient spend</h3><p>Allocate budget strategically and apply the right bidding.</p></div>
+      <div class="card spot rv"><b>03</b><h3>Continuous improvement</h3><p>Test creatives, audiences and placements to find what performs.</p></div>
+      <div class="card spot rv"><b>04</b><h3>Clear insights</h3><p>Report performance clearly to support confident decisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.cta{margin-top:40px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden;background:linear-gradient(135deg,var(--surface2),var(--surface))}
+.cta::after{content:"";position:absolute;right:-100px;bottom:-140px;width:400px;height:400px;border-radius:50%;border:46px solid color-mix(in srgb,var(--gold) 14%,transparent);animation:orb 14s ease-in-out infinite alternate}
+.cta h2{font-size:clamp(32px,5vw,64px);font-weight:850;font-stretch:124%;max-width:16ch}
+.cta p{max-width:48ch;margin:18px 0 28px;color:var(--mute);font-size:19px}
+.clinks{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.cdet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.cdet div{padding:20px}
+.cdet span{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cdet b{display:block;margin-top:6px;font-size:17px;word-break:break-word}
+@media (max-width:760px){.cdet{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-contact">
+  <div class="wrap pad">
+    <div class="ph" data-s><p class="eyebrow"><i></i>Contact</p><h1>Let's talk.</h1></div>
+    <div class="card cta rv">
+      <h2>Let's plan your next campaign.</h2>
+      <p>Tell me what you sell and who you want to reach. I'll come back with a clear plan and the numbers to track it.</p>
+      <div class="clinks">
+        <a class="btn" href="https://wa.me/201070129601">Message on WhatsApp</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/ayman-rehan-980445272">LinkedIn</a>
+        <button class="btn ghost" type="button" id="copyMail" data-copy="aymanrehan950@gmail.com">Copy email</button>
+      </div>
+    </div>
+    <div class="cdet">
+      <div class="card spot rv"><span>Email</span><b>aymanrehan950@gmail.com</b></div>
+      <div class="card spot rv"><span>Phone</span><b>01070129601</b></div>
+      <div class="card spot rv"><span>Based in</span><b>Cairo, Egypt</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{padding:56px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>&copy; 2026 Ayman Mohamed</span><span>Media Buyer &middot; Meta Ads</span></div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var views=['home','work','fashion','gymwear','messaging','gcc','process','about','contact'];
+  var parent={fashion:'work',gymwear:'work',messaging:'work',gcc:'work'};
+  function fmt(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function count(el){
+    var to=parseFloat(el.getAttribute('data-count')),d=+el.getAttribute('data-dec')||0,suf=el.getAttribute('data-suffix')||'';
+    if(reduce||isNaN(to))return;
+    var t0=null,dur=1700;
+    function tick(t){
+      if(t0===null)t0=t;
+      var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+      el.textContent=fmt(to*e,d)+(p<1?'':suf);
+      if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(to,d)+suf;
+    }
+    requestAnimationFrame(tick);
+  }
+  function show(el){el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count);}
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target);}});
+    },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  }
+  document.querySelectorAll('.view').forEach(function(v){
+    v.querySelectorAll('[data-s]').forEach(function(e,i){e.style.setProperty('--s',i);});
+  });
+  function arm(view){
+    view.querySelectorAll('.rv,.chart').forEach(function(e){
+      if(io){e.classList.remove('in');io.observe(e);}else e.classList.add('in');
+    });
+  }
+  var current=null;
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    if(views.indexOf(h)<0)h='home';
+    var next=document.getElementById('v-'+h);
+    if(current!==h){
+      var old=document.querySelector('.view.on');
+      if(old)old.classList.remove('on');
+      next.classList.add('on');
+      current=h;
+      window.scrollTo(0,0);
+      arm(next);
+    }
+    var key=parent[h]||h;
+    document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===key);});
+  }
+  window.addEventListener('hashchange',route);
+  route();
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(window.scrollY/max,1):0)+')';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.addEventListener('pointermove',function(e){
+    var c=e.target.closest&&e.target.closest('.spot');
+    if(!c)return;
+    var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+  var b=document.getElementById('copyMail');
+  if(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-copy'),old=b.textContent;
+    try{navigator.clipboard.writeText(v).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=old;},1800);},function(){b.textContent=v;});}
+    catch(err){b.textContent=v;}
+  });}
+})();
+</script>
+</body>
+</html>
